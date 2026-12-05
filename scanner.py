@@ -50,6 +50,14 @@ def scan_path(p):
             print(f"skip {f}: {e}", file=sys.stderr)
     return out
 
+def summarize(findings):
+    total = len(findings)
+    counts = {sev: sum(1 for f in findings if f["severity"] == sev)
+              for sev in ("high", "medium", "low")}
+    plural = "s" if total != 1 else ""
+    return (f"Summary: {total} finding{plural} "
+            f"({counts['high']} high, {counts['medium']} medium, {counts['low']} low)")
+
 def main():
     if len(sys.argv) < 2:
         print("usage: python scanner.py <path> [--json]", file=sys.stderr)
@@ -63,6 +71,8 @@ def main():
             print("clean: no prompt-injection patterns found")
         for f in findings:
             print(f"{f['severity'].upper()} {f['rule']} {f['file']}:{f['line']}: {f['match']}")
+        if findings:
+            print(summarize(findings))
     return 1 if findings else 0
 
 if __name__ == "__main__":
