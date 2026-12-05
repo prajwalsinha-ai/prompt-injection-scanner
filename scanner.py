@@ -27,6 +27,9 @@ RULES = [
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
 
+# Directories whose contents are generated, not authored: never scan them.
+SKIP_DIRS = {".git", "__pycache__"}
+
 def scan_text(text, path=""):
     findings = []
     for i, line in enumerate(text.splitlines(), 1):
@@ -39,7 +42,7 @@ def scan_text(text, path=""):
 def scan_path(p):
     p = Path(p)
     out = []
-    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in TEXT_EXTS and ".git" not in f.parts]
+    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in TEXT_EXTS and not (SKIP_DIRS & set(f.parts))]
     for f in files:
         try:
             out += scan_text(f.read_text(errors="ignore"), str(f))
