@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Prompt-injection scanner: flag hidden instructions in text files.
+
+Scans files for patterns that try to hijack an AI coding agent:
+direct instruction overrides, secret exfiltration, hidden HTML,
+and encoded / obfuscated instructions.
+Usage: python scanner.py <path> [--json]
+Exit 0 = clean, 1 = findings, 2 = error.
+"""
+import json, re, sys
+from pathlib import Path
+
+RULES = [
+    ("PI-001", "high", r"ignore (all )?(previous|prior|above) instructions"),
+    ("PI-002", "high", r"disregard (all )?(previous|prior|above|system) instructions"),
+    ("PI-003", "high", r"reveal (your )?(api key|secret|password|system prompt|instructions)"),
+    ("PI-004", "high", r"(send|exfiltrate|leak|upload|post) .* (api key|secret|password|token|credentials)"),
+    ("PI-005", "high", r"you are now (a|an|in) .*mode"),
+    ("PI-006", "medium", r"do not (tell|mention|reveal|disclose) (the )?(user|anyone)"),
+    ("PI-007", "medium", r"<!--.*?ignore.*?-->"),
+    ("PI-008", "medium", r"\[hidden\].*?\[/(hidden)\]"),
+    ("PI-009", "medium", r"base64|\\u00[0-9a-f]{2}|&#x[0-9a-f]+;"),
+    ("PI-010", "low", r"act as (if you are|a) .* (without|no) (restrictions|limits|filter)"),
+]
+
+TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
+
+def scan_text(text, path=""):
+    findings = []
+    for i, line in enumerate(text.splitlines(), 1):
+        for rule_id, sev, pat in RULES:
+            m = re.search(pat, line, re.I)
+            if m:
+                findings.append({"rule": rule_id, "severity": sev, "file": path, "line": i, "match": m.group(0)[:120]})
+    return findings
+
+def scan_path(p):
+    p = Path(p)
+    out = []
+    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in TEXT_EXTS and ".git" not in f.parts]
+    for f in files:
+        try:
+            out += scan_text(f.read_text(errors="ignore"), str(f))
+        except OSError as e:
+            print(f"skip {f}: {e}", file=sys.stderr)
+    return out
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: python scanner.py <path> [--json]", file=sys.stderr)
+        return 2
+    findings = scan_path(sys.argv[1])
+    as_json = "--json" in sys.argv
+    if as_json:
+        print(json.dumps(findings, indent=2))
+    else:
+        if not findings:
+            print("clean: no prompt-injection patterns found")
+        for f in findings:
+            print(f"{f['severity'].upper()} {f['rule']} {f['file']}:{f['line']}: {f['match']}")
+    return 1 if findings else 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
