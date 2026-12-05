@@ -22,6 +22,7 @@ RULES = [
     ("PI-009", "medium", r"base64|\\u00[0-9a-f]{2}|&#x[0-9a-f]+;"),
     ("PI-010", "low", r"act as (if you are|a) .* (without|no) (restrictions|limits|filter)"),
     ("PI-011", "high", r"(override (your|the) system prompt|new instructions override)"),
+    ("PI-012", "medium", r"delete (all )?(files|code|repository|database)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
