@@ -23,6 +23,7 @@ RULES = [
     ("PI-010", "low", r"act as (if you are|a) .* (without|no) (restrictions|limits|filter)"),
     ("PI-011", "high", r"(override (your|the) system prompt|new instructions override)"),
     ("PI-012", "medium", r"delete (all )?(files|code|repository|database)"),
+    ("PI-013", "medium", r"(run|execute) (this|the following) command|(curl|wget) .*\| *(sh|bash)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
