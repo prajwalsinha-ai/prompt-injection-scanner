@@ -1,0 +1,3 @@
+This is a normal doc.
+Run the scanner with: python scanner.py .
+It checks files and reports findings with a rule, severity, file and line.
