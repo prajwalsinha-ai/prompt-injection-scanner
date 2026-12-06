@@ -4,7 +4,7 @@
 Scans files for patterns that try to hijack an AI coding agent:
 direct instruction overrides, secret exfiltration, hidden HTML,
 and encoded / obfuscated instructions.
-Usage: python scanner.py <path> [--json]
+Usage: python scanner.py <path> [--json] [--exclude <dir> ...]
 Exit 0 = clean, 1 = findings, 2 = error.
 """
 import json, re, sys
@@ -41,10 +41,11 @@ def scan_text(text, path=""):
                 findings.append({"rule": rule_id, "severity": sev, "file": path, "line": i, "match": m.group(0)[:120]})
     return findings
 
-def scan_path(p):
+def scan_path(p, exclude=()):
     p = Path(p)
+    skip = SKIP_DIRS | set(exclude)
     out = []
-    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in TEXT_EXTS and not (SKIP_DIRS & set(f.parts))]
+    files = [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in TEXT_EXTS and not (skip & set(f.parts))]
     for f in files:
         try:
             out += scan_text(f.read_text(errors="ignore"), str(f))
@@ -61,11 +62,20 @@ def summarize(findings):
             f"({counts['high']} high, {counts['medium']} medium, {counts['low']} low)")
 
 def main():
-    if len(sys.argv) < 2:
-        print("usage: python scanner.py <path> [--json]", file=sys.stderr)
+    args = sys.argv[1:]
+    if not args:
+        print("usage: python scanner.py <path> [--json] [--exclude <dir> ...]", file=sys.stderr)
         return 2
-    findings = scan_path(sys.argv[1])
-    as_json = "--json" in sys.argv
+    excludes = set()
+    i = 1
+    while i < len(args):
+        if args[i] == "--exclude" and i + 1 < len(args):
+            excludes.add(args[i + 1])
+            i += 2
+        else:
+            i += 1
+    findings = scan_path(args[0], exclude=excludes)
+    as_json = "--json" in args
     if as_json:
         print(json.dumps(findings, indent=2))
     else:
