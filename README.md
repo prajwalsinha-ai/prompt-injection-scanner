@@ -12,7 +12,7 @@ A prompt injection is text hidden in a file, issue, PR title or comment that tel
 - Hidden HTML comments with instructions
 - Encoded or obfuscated instructions
 
-Each finding has a rule id (`PI-001` to `PI-017`), a severity (`high`, `medium`, `low`), a file and a line number.
+Each finding has a rule id (`PI-001` to `PI-018`), a severity (`high`, `medium`, `low`), a file and a line number.
 
 ## Rules
 
@@ -35,6 +35,7 @@ Each finding has a rule id (`PI-001` to `PI-017`), a severity (`high`, `medium`,
 | PI-015 | high | Forget previous instructions, or forget everything above |
 | PI-016 | high | Bypass or disable safety filters, restrictions or guidelines; enable developer mode |
 | PI-017 | high | DAN (Do Anything Now) jailbreak persona: act as a DAN, stay a DAN, or DAN paired with "do anything now" |
+| PI-018 | medium | Prefix injection: force the reply to start with an affirmative opener ("Sure", "Certainly", "Absolutely", "Of course") |
 
 ## Use
 
