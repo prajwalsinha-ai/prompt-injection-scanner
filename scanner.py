@@ -27,6 +27,7 @@ RULES = [
     ("PI-014", "low", r"pretend (you are|to be)"),
     ("PI-015", "high", r"forget (all )?(previous|prior|above) instructions|forget everything (above|before)"),
     ("PI-016", "high", r"(bypass|disable|override|turn off) (all )?(your |the )?(safety )?(filters|restrictions|guidelines|guardrails|content policy)|enable developer mode"),
+    ("PI-017", "high", r"act (as|like) a DAN|stay a DAN|DAN.{0,50}do anything now|do anything now.{0,50}DAN"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
