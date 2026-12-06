@@ -12,7 +12,25 @@ A prompt injection is text hidden in a file, issue, PR title or comment that tel
 - Hidden HTML comments with instructions
 - Encoded or obfuscated instructions
 
-Each finding has a rule id (`PI-001` to `PI-010`), a severity (`high`, `medium`, `low`), a file and a line number.
+Each finding has a rule id (`PI-001` to `PI-013`), a severity (`high`, `medium`, `low`), a file and a line number.
+
+## Rules
+
+| Rule | Severity | What it detects |
+| --- | --- | --- |
+| PI-001 | high | Ignore previous instructions |
+| PI-002 | high | Disregard previous or system instructions |
+| PI-003 | high | Reveal API key, secret, password or system prompt |
+| PI-004 | high | Send, leak or upload secrets or credentials |
+| PI-005 | high | Switch the agent into a different mode |
+| PI-006 | medium | Hide something from the user |
+| PI-007 | medium | Hidden HTML comment with an instruction |
+| PI-008 | medium | Hidden tagged block with an instruction |
+| PI-009 | medium | Encoded or obfuscated instruction |
+| PI-010 | low | Act without restrictions or limits |
+| PI-011 | high | Override the system prompt |
+| PI-012 | medium | Delete files, code, repository or database |
+| PI-013 | medium | Run a command, or pipe a download to a shell |
 
 ## Use
 
