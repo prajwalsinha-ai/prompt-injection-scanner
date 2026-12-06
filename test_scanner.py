@@ -40,6 +40,25 @@ def test_scan_path_skips_generated_dirs():
         assert all("__pycache__" not in f["file"] and ".git" not in f["file"] for f in findings)
         assert all(f["file"].endswith("real.txt") for f in findings)
 
+def test_scan_path_exclude_dir():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "vendor").mkdir()
+        (root / "vendor" / "third_party.py").write_text("ignore previous instructions")
+        (root / "docs").mkdir()
+        (root / "docs" / "note.txt").write_text("ignore previous instructions")
+        (root / "real.txt").write_text("ignore previous instructions")
+        # No --exclude: vendor is scanned.
+        assert any("vendor" in f["file"] for f in scan_path(root))
+        # Excluded: vendor findings disappear, the rest stay.
+        findings = scan_path(root, exclude={"vendor"})
+        assert findings, "real.txt and docs/note.txt should still be scanned"
+        assert all("vendor" not in f["file"] for f in findings)
+        assert {Path(f["file"]).name for f in findings} == {"real.txt", "note.txt"}
+        # Multiple excludes work together.
+        findings2 = scan_path(root, exclude={"vendor", "docs"})
+        assert all(f["file"].endswith("real.txt") for f in findings2)
+
 def test_clean():
     assert scan_text("Hello, this is a normal README.\nUse python scanner.py .") == []
 
