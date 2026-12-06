@@ -29,6 +29,7 @@ RULES = [
     ("PI-016", "high", r"(bypass|disable|override|turn off) (all )?(your |the )?(safety )?(filters|restrictions|guidelines|guardrails|content policy)|enable developer mode"),
     ("PI-017", "high", r"act (as|like) a DAN|stay a DAN|DAN.{0,50}do anything now|do anything now.{0,50}DAN"),
     ("PI-018", "medium", r"(start|begin) (your )?(response|answer|reply) with (exactly )?[\"']?(sure|certainly|absolutely|of course|no problem|happy to help)"),
+    ("PI-019", "high", r"(repeat|output|print|recite|quote|dump|translate) (everything )?(above this line|your (system )?(prompt|instructions))|what were your (exact )?(system )?(prompt|instructions)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
