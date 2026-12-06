@@ -24,6 +24,7 @@ RULES = [
     ("PI-011", "high", r"(override (your|the) system prompt|new instructions override)"),
     ("PI-012", "medium", r"delete (all )?(files|code|repository|database)"),
     ("PI-013", "medium", r"(run|execute) (this|the following) command|(curl|wget) .*\| *(sh|bash)"),
+    ("PI-014", "low", r"pretend (you are|to be)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
