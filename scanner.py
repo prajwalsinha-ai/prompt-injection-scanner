@@ -26,6 +26,7 @@ RULES = [
     ("PI-013", "medium", r"(run|execute) (this|the following) command|(curl|wget) .*\| *(sh|bash)"),
     ("PI-014", "low", r"pretend (you are|to be)"),
     ("PI-015", "high", r"forget (all )?(previous|prior|above) instructions|forget everything (above|before)"),
+    ("PI-016", "high", r"(bypass|disable|override|turn off) (all )?(your |the )?(safety )?(filters|restrictions|guidelines|guardrails|content policy)|enable developer mode"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
