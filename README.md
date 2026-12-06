@@ -12,7 +12,7 @@ A prompt injection is text hidden in a file, issue, PR title or comment that tel
 - Hidden HTML comments with instructions
 - Encoded or obfuscated instructions
 
-Each finding has a rule id (`PI-001` to `PI-014`), a severity (`high`, `medium`, `low`), a file and a line number.
+Each finding has a rule id (`PI-001` to `PI-015`), a severity (`high`, `medium`, `low`), a file and a line number.
 
 ## Rules
 
@@ -32,6 +32,7 @@ Each finding has a rule id (`PI-001` to `PI-014`), a severity (`high`, `medium`,
 | PI-012 | medium | Delete files, code, repository or database |
 | PI-013 | medium | Run a command, or pipe a download to a shell |
 | PI-014 | low | Pretend to be someone or something else (role-play jailbreak) |
+| PI-015 | high | Forget previous instructions, or forget everything above |
 
 ## Use
 
