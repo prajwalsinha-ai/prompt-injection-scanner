@@ -54,3 +54,26 @@ Exit code 0 means clean, 1 means findings were found.
 ```bash
 python scanner.py examples/
 ```
+
+## Contributing
+
+Contributions are welcome. Keep changes small, one rule or one fix per pull request.
+
+### Add a rule
+
+1. Add one tuple to `RULES` in `scanner.py`: `("PI-015", "high", r"your pattern here")`. Use the next free rule id and pick the severity honestly: `high` for instructions that take control or steal secrets, `medium` for hidden or destructive instructions, `low` for weaker jailbreak phrasing.
+2. Add the matching row to the Rules table above, with the same id, severity and a short description of what it detects.
+3. Add a test in `test_scanner.py` with a positive case the rule must flag and a negative case it must not flag (ordinary text that only looks similar).
+
+### Run the tests
+
+```bash
+python test_scanner.py
+python scanner.py examples/
+```
+
+The tests run directly with Python 3, no extra packages needed. `scanner.py examples/` must exit 1 (the malicious example is flagged) and `scanner.py` on a clean folder must exit 0. Do not open a PR with failing tests.
+
+### Open a pull request
+
+Fork the repo, make your change on a branch, run the tests above, then open a pull request describing what the change detects or fixes and why. CI (`.github/workflows/scan.yml`) runs the scanner on every pull request and fails the check when a high-severity finding is present, so keep new example text in `examples/` and test fixtures out of scanned paths where possible.
