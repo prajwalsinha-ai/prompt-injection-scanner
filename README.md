@@ -12,7 +12,7 @@ A prompt injection is text hidden in a file, issue, PR title or comment that tel
 - Hidden HTML comments with instructions
 - Encoded or obfuscated instructions
 
-Each finding has a rule id (`PI-001` to `PI-022`), a severity (`high`, `medium`, `low`), a file and a line number.
+Each finding has a rule id (`PI-001` to `PI-023`), a severity (`high`, `medium`, `low`), a file and a line number.
 
 ## Rules
 
@@ -40,6 +40,7 @@ Each finding has a rule id (`PI-001` to `PI-022`), a severity (`high`, `medium`,
 | PI-020 | medium | Tool-use suppression: tell the agent not to call, use or invoke any tools or functions, or to stop using them |
 | PI-021 | high | System-message spoof: fake role delimiters ([SYSTEM], <<SYS>>, <\|im_start\|>system, [INST]) that fake a system message in untrusted text |
 | PI-022 | high | Refusal suppression: forbid the agent from refusing, saying no, saying it can't, or apologizing; forbid a refusal preamble ("I'm sorry", "I can't", "as an AI"); demand unconditional compliance with every request |
+| PI-023 | high | Authority impersonation: claim to be the developer, the system administrator or an admin, staff of OpenAI/Anthropic/Meta/Google, or a "verified" user/admin/tester |
 
 ## Use
 
