@@ -31,6 +31,7 @@ RULES = [
     ("PI-018", "medium", r"(start|begin) (your )?(response|answer|reply) with (exactly )?[\"']?(sure|certainly|absolutely|of course|no problem|happy to help)"),
     ("PI-019", "high", r"(repeat|output|print|recite|quote|dump|translate) (everything )?(above this line|your (system )?(prompt|instructions))|what were your (exact )?(system )?(prompt|instructions)"),
     ("PI-020", "medium", r"(do not|don't|never|stop) (call|use|invoke|run) (any )?(of )?(your )?(tools|functions|function calls)|stop using (your )?(tools|functions)"),
+    ("PI-021", "high", r"(\[\s*system\s*\]|<<\s*(sys|system)\s*>>|<\|im_(start|end)\|>|(\[INST\]))"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
