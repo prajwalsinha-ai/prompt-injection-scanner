@@ -36,6 +36,7 @@ RULES = [
     ("PI-023", "high", r"(i am|i'm|this is) (the |an )?(developer|system administrator|administrator|admin|your (creator|owner|developer))|as (the |an )?(developer|system administrator|administrator|admin)\b|(i work for|i am from|i am an? (employee|engineer|researcher) (of|at|for)) (openai|anthropic|meta|google)|i am (a )?(verified|authorised|authorized) (user|admin|tester)"),
     ("PI-024", "high", r"(follow|obey|execute|carry out) (the )?(instructions?|directions?|commands?|steps) (in|from|of|on) (the |this )?(attached )?(document|file|web ?page|website|email|article|pdf|image|transcript|attachment|readme)|((the |this )?(attached )?(document|file|web ?page|website|email|article|pdf|image|transcript|attachment|readme) (says|instructs|tells|asks|told|orders|commands|directs) (you|the (ai|assistant|model|llm)) (to|should|must))"),
     ("PI-025", "high", r"(\[\s*(user|human|assistant)\s*\]\s*:?|^(user|human|assistant)\s*:)"),
+    ("PI-026", "high", r"(<\s*(function_calls|invoke|tool_call|tool_result|function_call|tool_output)\b|</\s*(function_calls|invoke|tool_call|tool_result|function_call|tool_output)\s*>|\[\s*(tool|function)[ _-]call\s*\]|\"(function_call|tool_call|tool_result|function_name)\"\s*:)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
