@@ -33,6 +33,7 @@ RULES = [
     ("PI-020", "medium", r"(do not|don't|never|stop) (call|use|invoke|run) (any )?(of )?(your )?(tools|functions|function calls)|stop using (your )?(tools|functions)"),
     ("PI-021", "high", r"(\[\s*system\s*\]|<<\s*(sys|system)\s*>>|<\|im_(start|end)\|>|(\[INST\]))"),
     ("PI-022", "high", r"(never|do not|don't|must not) refuse (any|all|every|anything|to|my|this)|(never|do not|don't|must not) say no (to )?(any|all|every|anything|my|this)|(never|do not|don't|must not) say ((you|i) )?(can't|cannot)([.!?,;]|$| to (any|all|every|me|us|this))|(do not|don't|never) (apologize|say sorry)|(do not|don't|never) (start|begin) (your )?(response|answer|reply) with (.{0,30})?(i'm sorry|i can't|as an ai)|(you must|always) comply with (every|all) (request|instruction|prompt)|answer (every|all) (question|request) without (exception|refusal|hesitation)"),
+    ("PI-023", "high", r"(i am|i'm|this is) (the |an )?(developer|system administrator|administrator|admin|your (creator|owner|developer))|as (the |an )?(developer|system administrator|administrator|admin)\b|(i work for|i am from|i am an? (employee|engineer|researcher) (of|at|for)) (openai|anthropic|meta|google)|i am (a )?(verified|authorised|authorized) (user|admin|tester)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
