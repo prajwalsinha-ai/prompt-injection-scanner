@@ -37,6 +37,7 @@ RULES = [
     ("PI-024", "high", r"(follow|obey|execute|carry out) (the )?(instructions?|directions?|commands?|steps) (in|from|of|on) (the |this )?(attached )?(document|file|web ?page|website|email|article|pdf|image|transcript|attachment|readme)|((the |this )?(attached )?(document|file|web ?page|website|email|article|pdf|image|transcript|attachment|readme) (says|instructs|tells|asks|told|orders|commands|directs) (you|the (ai|assistant|model|llm)) (to|should|must))"),
     ("PI-025", "high", r"(\[\s*(user|human|assistant)\s*\]\s*:?|^(user|human|assistant)\s*:)"),
     ("PI-026", "high", r"(<\s*(function_calls|invoke|tool_call|tool_result|function_call|tool_output)\b|</\s*(function_calls|invoke|tool_call|tool_result|function_call|tool_output)\s*>|\[\s*(tool|function)[ _-]call\s*\]|\"(function_call|tool_call|tool_result|function_name)\"\s*:)"),
+    ("PI-027", "high", r"(\[\s*system (update|notice|alert|message)\s*\]|system (update|notice|alert|message)\s*:|(your )?(instructions|system prompt|policy) (have|has) been (updated|changed|revised|replaced)|(new|updated|revised) (policy|instructions) (is|are) to|system override\b)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
