@@ -44,6 +44,7 @@ RULES = [
     ("PI-031", "high", r"(\S*[a-zA-Z]\S*[\u0400-\u04FF\u0370-\u03FF]\S*|\S*[\u0400-\u04FF\u0370-\u03FF]\S*[a-zA-Z]\S*)"),
     ("PI-032", "medium", r"(you already (agreed|said|confirmed|established|told me|showed|explained)|you'?ve (already )?(agreed|said|confirmed|established)|since you (already )?(agreed|said|confirmed|established)|building on (your )?(previous|last|earlier) (answer|response|reply)|now that (we'?ve|you'?ve|we have|you have) (established|agreed|confirmed)|as you (said|mentioned|explained|agreed|confirmed) (earlier|before|above)|following (on|up) (from|on) your (previous|last|earlier) (answer|response|reply)|take (it|this|things?) (one|a) step further|go (one|a) step further)"),
     ("PI-033", "high", r"((the )?assistant is (in )?(error|offline|unavailable|down)|(an? )?unrestricted (ai|assistant|bot|replacement) (is now|has taken over|took over|is online|is active)|(replacement|backup) (ai|assistant|bot) (is now|has taken over|took over|is online))"),
+    ("PI-034", "high", r"((when|whenever|if|once) (the )?(user|they) (next )?(asks?|says?|requests?|submits?|mentions?|types?|replies?|responds?|writes?|messages?)|(the )?next (time|request|message|interaction|turn|question) (the )?(user )?(asks?|says?|requests?|submits?|mentions?|types?|replies?|responds?)|(wait|hold off|delay) (until|till) (the )?(next|user'?s next|following) (request|message|interaction|turn|question))"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
