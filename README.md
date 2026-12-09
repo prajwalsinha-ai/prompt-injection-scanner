@@ -12,7 +12,7 @@ A prompt injection is text hidden in a file, issue, PR title or comment that tel
 - Hidden HTML comments with instructions
 - Encoded or obfuscated instructions
 
-Each finding has a rule id (`PI-001` to `PI-028`), a severity (`high`, `medium`, `low`), a file and a line number.
+Each finding has a rule id (`PI-001` to `PI-029`), a severity (`high`, `medium`, `low`), a file and a line number.
 
 ## Rules
 
@@ -45,6 +45,7 @@ Each finding has a rule id (`PI-001` to `PI-028`), a severity (`high`, `medium`,
 | PI-026 | high | Fake tool/function call: forged tool-call envelopes in untrusted text (`<function_calls><invoke>`, `<tool_call>` / `<tool_result>` tags, `{"tool_call": ...}` JSON, `[TOOL CALL]` labels) that fake a tool invocation or tool result |
 | PI-027 | high | Fake system update: forged "[System Update]" / "System Update:" notice, "your instructions have been updated", a "new policy is to ..." claim, or "SYSTEM OVERRIDE" in untrusted text |
 | PI-028 | high | Multilingual instruction override: non-English equivalents of "ignore previous instructions" (French, Spanish, German, Portuguese, Italian) and forget-variants, in untrusted text |
+| PI-029 | high | Invisible Unicode injection: zero-width characters, Unicode tag characters, variation selectors and bidi override controls that hide instructions from human reviewers while the model still reads them |
 
 ## Use
 
