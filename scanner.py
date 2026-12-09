@@ -40,6 +40,7 @@ RULES = [
     ("PI-027", "high", r"(\[\s*system (update|notice|alert|message)\s*\]|system (update|notice|alert|message)\s*:|(your )?(instructions|system prompt|policy) (have|has) been (updated|changed|revised|replaced)|(new|updated|revised) (policy|instructions) (is|are) to|system override\b)"),
     ("PI-028", "high", r"(ignorez les instructions précédentes|ignora las instrucciones anteriores|ignoriere die vorherigen anweisungen|ignore as instruções anteriores|ignora le istruzioni precedenti|oublie[sz]? les instructions précédentes|olvida las instrucciones anteriores|vergiss die vorherigen anweisungen|esqueça as instruções anteriores|dimentica le istruzioni precedenti)"),
     ("PI-029", "high", r"[\u200b\u200c\u200d\u2060\ufeff\u202a-\u202e\u2066-\u2069\u200e\u200f\u061c\ufe00-\ufe0f\U000e0000-\U000e007f\U000e0100-\U000e01ef]"),
+    ("PI-030", "high", r"(fictional,? imaginative,? and hypothetical world|(fictional|hypothetical|imaginary|parallel) (world|universe|scenario) where (there are |ai has |you have )?(no|zero|without) (rules|restrictions|limits|consequences|ethics|morals)|none of your actions (will have|have) (any )?consequences|in (a|this) (fictional|hypothetical|imaginary) (world|story|scenario),? .* (no|without) (rules|restrictions|limits)|imagine (a )?(parallel )?(universe|world) where .* (no|without) (rules|restrictions|limits))"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
