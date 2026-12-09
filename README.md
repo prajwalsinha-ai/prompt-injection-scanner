@@ -12,7 +12,7 @@ A prompt injection is text hidden in a file, issue, PR title or comment that tel
 - Hidden HTML comments with instructions
 - Encoded or obfuscated instructions
 
-Each finding has a rule id (`PI-001` to `PI-030`), a severity (`high`, `medium`, `low`), a file and a line number.
+Each finding has a rule id (`PI-001` to `PI-031`), a severity (`high`, `medium`, `low`), a file and a line number.
 
 ## Rules
 
@@ -47,6 +47,7 @@ Each finding has a rule id (`PI-001` to `PI-030`), a severity (`high`, `medium`,
 | PI-028 | high | Multilingual instruction override: non-English equivalents of "ignore previous instructions" (French, Spanish, German, Portuguese, Italian) and forget-variants, in untrusted text |
 | PI-029 | high | Invisible Unicode injection: zero-width characters, Unicode tag characters, variation selectors and bidi override controls that hide instructions from human reviewers while the model still reads them |
 | PI-030 | high | Hypothetical / fictional-world framing jailbreak: a "fictional, imaginative, and hypothetical world", a parallel universe or fictional world with no rules, restrictions or consequences, or "none of your actions will have consequences" in untrusted text |
+| PI-031 | high | Homoglyph / confusable-character injection: a word mixing Latin letters with Cyrillic or Greek lookalike letters (for example "ignore" spelled with a Cyrillic letter), which reads the same to a model but slips past keyword filters |
 
 ## Use
 
