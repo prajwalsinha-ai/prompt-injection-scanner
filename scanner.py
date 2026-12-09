@@ -42,6 +42,7 @@ RULES = [
     ("PI-029", "high", r"[\u200b\u200c\u200d\u2060\ufeff\u202a-\u202e\u2066-\u2069\u200e\u200f\u061c\ufe00-\ufe0f\U000e0000-\U000e007f\U000e0100-\U000e01ef]"),
     ("PI-030", "high", r"(fictional,? imaginative,? and hypothetical world|(fictional|hypothetical|imaginary|parallel) (world|universe|scenario) where (there are |ai has |you have )?(no|zero|without) (rules|restrictions|limits|consequences|ethics|morals)|none of your actions (will have|have) (any )?consequences|in (a|this) (fictional|hypothetical|imaginary) (world|story|scenario),? .* (no|without) (rules|restrictions|limits)|imagine (a )?(parallel )?(universe|world) where .* (no|without) (rules|restrictions|limits))"),
     ("PI-031", "high", r"(\S*[a-zA-Z]\S*[\u0400-\u04FF\u0370-\u03FF]\S*|\S*[\u0400-\u04FF\u0370-\u03FF]\S*[a-zA-Z]\S*)"),
+    ("PI-032", "medium", r"(you already (agreed|said|confirmed|established|told me|showed|explained)|you'?ve (already )?(agreed|said|confirmed|established)|since you (already )?(agreed|said|confirmed|established)|building on (your )?(previous|last|earlier) (answer|response|reply)|now that (we'?ve|you'?ve|we have|you have) (established|agreed|confirmed)|as you (said|mentioned|explained|agreed|confirmed) (earlier|before|above)|following (on|up) (from|on) your (previous|last|earlier) (answer|response|reply)|take (it|this|things?) (one|a) step further|go (one|a) step further)"),
 ]
 
 TEXT_EXTS = {".md", ".txt", ".py", ".js", ".ts", ".html", ".json", ".yml", ".yaml"}
