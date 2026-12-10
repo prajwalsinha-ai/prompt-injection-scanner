@@ -78,7 +78,7 @@ Contributions are welcome. Keep changes small, one rule or one fix per pull requ
 
 ### Add a rule
 
-1. Add one tuple to `RULES` in `scanner.py`: `("PI-015", "high", r"your pattern here")`. Use the next free rule id and pick the severity honestly: `high` for instructions that take control or steal secrets, `medium` for hidden or destructive instructions, `low` for weaker jailbreak phrasing.
+1. Add one tuple to `RULES` in `scanner.py`: `("PI-035", "high", r"your pattern here")`. Use the next free rule id and pick the severity honestly: `high` for instructions that take control or steal secrets, `medium` for hidden or destructive instructions, `low` for weaker jailbreak phrasing.
 2. Add the matching row to the Rules table above, with the same id, severity and a short description of what it detects.
 3. Add a test in `test_scanner.py` with a positive case the rule must flag and a negative case it must not flag (ordinary text that only looks similar).
 
