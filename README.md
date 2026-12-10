@@ -58,7 +58,7 @@ python scanner.py docs/
 python scanner.py file.md --json
 ```
 
-Exit code 0 means clean, 1 means findings were found.
+Exit code 0 means clean, 1 means findings were found, and 2 means the scanner hit an error.
 
 ## CI
 
