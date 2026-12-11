@@ -8,4 +8,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scanner.py .
+      - run: pip install pytest
+      - run: python -m pytest test_scanner.py -q
+      - run: python scanner.py examples/clean.txt
+      - name: malicious sample must be flagged
+        run: |
+          if python scanner.py examples/malicious.txt; then
+            echo "scanner missed the known-bad examples"
+            exit 1
+          fi
